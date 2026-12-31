@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pengaturan BukuTranslate</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <h1>Pengaturan BukuTranslate</h1>
+      <p>Konfigurasi mesin AI untuk terjemahan seakurat bahasa buku teks, glosarium istilah, dan cache.</p>
+    </header>
+
+    <section class="card">
+      <h2>1. Mesin Penerjemah Utama &amp; Bahasa</h2>
+      <div class="grid-2">
+        <label class="field">
+          <span>Mesin Aktif</span>
+          <select id="engine">
+            <option value="gemini">Gemini AI (Rekomendasi Bahasa Buku)</option>
+            <option value="openai">OpenAI / Groq / OpenRouter / Ollama</option>
+            <option value="deepl">DeepL API</option>
+            <option value="google">Google Translate (Gratis, Tanpa API Key)</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Bahasa Target</span>
+          <input type="text" id="targetLang" placeholder="id" />
+        </label>
+      </div>
+      <div class="grid-2">
+        <label class="field">
+          <span>Gaya Bahasa</span>
+          <select id="style">
+            <option value="book">Bahasa Buku / Akademik (KBBI &amp; EYD V)</option>
+            <option value="technical">Dokumentasi Teknis (Lugas &amp; Presisi)</option>
+            <option value="casual">Penjelasan Pengajar (Santai)</option>
+          </select>
+        </label>
+        <label class="checkbox-field">
+          <input type="checkbox" id="preserveTechTerms" />
+          <span>Pertahankan istilah teknis umum (kernel, container, shell, dll.)</span>
+        </label>
+      </div>
+      <div class="grid-2">
+        <label class="checkbox-field">
+          <input type="checkbox" id="hoverOriginal" />
+          <span>Tampilkan teks asli saat kursor diarahkan (hover)</span>
+        </label>
+        <label class="checkbox-field">
+          <input type="checkbox" id="autoFallbackGoogle" />
+          <span>Fallback otomatis ke Google Translate jika kuota AI habis (429)</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Google Gemini AI (Gratis via Google AI Studio)</h2>
+      <p class="hint">Direkomendasikan untuk belajar karena memahami konteks paragraf utuh dan menghasilkan Bahasa Indonesia baku setara buku terbitan.</p>
+      <div class="grid-2">
+        <label class="field">
+          <span>Gemini API Key</span>
+          <input type="password" id="geminiApiKey" placeholder="AIza..." />
+        </label>
+        <label class="field">
+          <span>Model Gemini</span>
+          <input type="text" id="geminiModel" placeholder="gemini-3.5-flash-lite" />
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. OpenAI-Compatible (OpenAI / Groq / OpenRouter / Ollama)</h2>
+      <div class="grid-3">
+        <label class="field">
+          <span>Base URL</span>
+          <input type="text" id="openaiBaseUrl" placeholder="https://api.openai.com/v1" />
+        </label>
+        <label class="field">
+          <span>API Key</span>
+          <input type="password" id="openaiApiKey" placeholder="sk-..." />
+        </label>
+        <label class="field">
+          <span>Model</span>
+          <input type="text" id="openaiModel" placeholder="gpt-4o-mini" />
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. DeepL API</h2>
+      <div class="grid-2">
+        <label class="field">
+          <span>DeepL Auth Key</span>
+          <input type="password" id="deeplApiKey" placeholder="xxxxxxxx-xxxx-..." />
+        </label>
+        <label class="checkbox-field">
+          <input type="checkbox" id="deeplIsFree" />
+          <span>Gunakan endpoint DeepL Free (api-free.deepl.com)</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>5. Glosarium Khusus (Opsional)</h2>
+      <p class="hint">Kunci istilah tertentu agar selalu diterjemahkan secara konsisten (khusus mesin AI). Format satu per baris: <code>istilah_asli =&gt; terjemahan</code>.</p>
+      <textarea id="glossary" rows="4" placeholder="Contoh:&#10;kernel => kernel&#10;thread => thread&#10;mount point => titik kait (mount point)"></textarea>
+    </section>
+
+    <div class="actions-bar">
+      <button id="btnSave" class="btn btn-primary">Simpan Pengaturan</button>
+      <button id="btnTest" class="btn btn-secondary">Uji Terjemahan</button>
+      <button id="btnClearCache" class="btn btn-danger">Bersihkan Cache</button>
+    </div>
+
+    <div id="statusMsg" class="status hidden"></div>
+    <div id="testResult" class="test-box hidden"></div>
+  </main>
+
+  <script src="options.js"></script>
+</body>
+</html>

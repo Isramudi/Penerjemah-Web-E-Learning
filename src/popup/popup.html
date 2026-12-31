@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BukuTranslate</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <span class="logo">📖</span>
+        <div>
+          <h1>BukuTranslate</h1>
+          <p class="subtitle">Penerjemah Web &amp; E-Learning</p>
+        </div>
+      </div>
+      <span id="engineBadge" class="badge">Google</span>
+    </header>
+
+    <div class="actions">
+      <button id="btnTranslate" class="btn btn-primary">
+        Terjemahkan Semua Frame
+      </button>
+      <button id="btnRestore" class="btn btn-secondary">
+        Kembalikan Teks Asli
+      </button>
+    </div>
+
+    <div id="statusBox" class="status hidden"></div>
+
+    <div class="controls">
+      <label class="field">
+        <span>Mesin Penerjemah</span>
+        <select id="engineSelect">
+          <option value="gemini">Gemini AI (Kualitas Buku - Disarankan)</option>
+          <option value="openai">OpenAI / Groq / Ollama</option>
+          <option value="deepl">DeepL API</option>
+          <option value="google">Google Translate (Gratis, Tanpa API Key)</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Gaya Bahasa Terjemahan</span>
+        <select id="styleSelect">
+          <option value="book">Bahasa Buku / Akademik (KBBI &amp; EYD V)</option>
+          <option value="technical">Dokumentasi Teknis (Lugas &amp; Presisi)</option>
+          <option value="casual">Penjelasan Pengajar (Santai)</option>
+        </select>
+      </label>
+
+      <label class="toggle">
+        <input type="checkbox" id="preserveTechCheck" />
+        <span>Pertahankan istilah teknis umum (kernel, pod, shell, dll.)</span>
+      </label>
+
+      <label class="toggle">
+        <input type="checkbox" id="hoverOriginalCheck" />
+        <span>Tampilkan teks asli saat kursor diarahkan (hover)</span>
+      </label>
+
+      <label class="toggle">
+        <input type="checkbox" id="autoTranslateCheck" />
+        <span>Pantau &amp; terjemahkan otomatis konten baru (SPA/Tab)</span>
+      </label>
+    </div>
+
+    <div id="tipBox" class="tip hidden">
+      Mode gratis memakai Google Translate. Untuk hasil seakurat bahasa buku, isi API Key <strong>Gemini AI</strong> (gratis di Google AI Studio) di Pengaturan.
+    </div>
+
+    <footer class="footer">
+      <span class="shortcut">Pintasan: <kbd>Alt</kbd>+<kbd>T</kbd></span>
+      <button id="btnOptions" class="link-btn">Pengaturan API &amp; Glosarium →</button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
